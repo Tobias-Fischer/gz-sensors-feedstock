@@ -48,8 +48,7 @@ outputs:
         - libgz-math8
         - libgz-common6
         - libgz-transport14
-        # gz-sensors 9.3.0 asks for gz-rendering9 >=9.6 (PixelBuffer)
-        - libgz-rendering9 >=9.6.0
+        - libgz-rendering9
         - libgz-msgs11
         - libgz-plugin3
         - libsdformat15
