@@ -107,16 +107,14 @@ outputs:
       run_exports:
         - ${{ pin_subpackage(cxx_name, upper_bound='x') }}
         - ${{ pin_subpackage('libgz-sensors', upper_bound='x') }}
-    # cmake-package-check is disabled due to strange failures on linux-aarch64
-    # https://github.com/conda-forge/gz-sim-feedstock/issues/109
-    # so only check that the library it points to is installed
     tests:
       - script:
-          - if: not win
-            then:
-              - test -f ${PREFIX}/include/gz/${{ component_version }}/gz/${{ component_name }}.hh
-            else:
-              - if not exist %PREFIX%\\Library\\include\\gz\\${{ component_version }}\\gz\\${{ component_name }}.hh exit 1
+          - cmake-package-check gz-${{ component_name }}${{ major_version }}
+        requirements:
+          run:
+            - cmake-package-check
+            - ${{ compiler('c') }}
+            - ${{ compiler('cxx') }}
 
   - package:
       name: gz-${{ component_name }}
@@ -127,16 +125,14 @@ outputs:
       run_exports:
         - ${{ pin_subpackage(cxx_name, upper_bound='x') }}
         - ${{ pin_subpackage('libgz-sensors', upper_bound='x') }}
-    # cmake-package-check is disabled due to strange failures on linux-aarch64
-    # https://github.com/conda-forge/gz-sim-feedstock/issues/109
-    # so only check that the library it points to is installed
     tests:
       - script:
-          - if: not win
-            then:
-              - test -f ${PREFIX}/include/gz/${{ component_version }}/gz/${{ component_name }}.hh
-            else:
-              - if not exist %PREFIX%\\Library\\include\\gz\\${{ component_version }}\\gz\\${{ component_name }}.hh exit 1
+          - cmake-package-check gz-${{ component_name }}${{ major_version }}
+        requirements:
+          run:
+            - cmake-package-check
+            - ${{ compiler('c') }}
+            - ${{ compiler('cxx') }}
 
 about:
   homepage: https://github.com/gazebosim/${{ repo_name }}
